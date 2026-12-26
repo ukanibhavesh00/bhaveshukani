@@ -517,40 +517,258 @@ const projects = [
     note: "MSc Data Analytics dissertation — University of Portsmouth, United Kingdom."
   }
 ];
+
+/* =========================================
+   PROJECT CARDS
+========================================= */
+
 const grid = $("#projects");
-grid.innerHTML = projects.map((p, i) => `<button class="card" data-i="${i}" data-cat="${p.cat}" style="--c:${COLORS[p.cat]}"><span class="k">${p.cat}</span><h3>${esc(p.title)}</h3><p>${esc(p.blurb)}</p><span class="chips">${p.tags.slice(0, 3).map((t) => `<span>${esc(t)}</span>`).join("")}</span></button>`).join("");
+
+grid.innerHTML = projects.map((p, i) => `
+  <button
+    class="card project-card"
+    data-i="${i}"
+    data-cat="${esc(p.cat)}"
+    style="--c:${COLORS[p.cat]}"
+  >
+    <span class="k">${esc(p.cat)}</span>
+
+    <h3>${esc(p.title)}</h3>
+
+    <p>${esc(p.blurb)}</p>
+
+    <span class="chips">
+      ${p.tags.slice(0, 4).map(t => `
+        <span>${esc(t)}</span>
+      `).join("")}
+    </span>
+
+    <span class="project-link">
+      View case study
+      <span aria-hidden="true">→</span>
+    </span>
+
+  </button>
+`).join("");
+
+
+/* =========================================
+   PROJECT CATEGORY FILTERS
+========================================= */
+
 const filters = $("#filters");
+
+filters.querySelectorAll("button").forEach(b => {
+  b.setAttribute(
+    "aria-pressed",
+    String(b.classList.contains("on"))
+  );
+});
+
 filters.addEventListener("click", (e) => {
-  const b = e.target.closest("button"); if (!b) return;
-  filters.querySelectorAll("button").forEach((x) => x.classList.remove("on")); b.classList.add("on");
-  grid.querySelectorAll(".card").forEach((c) => { c.hidden = b.dataset.f !== "all" && c.dataset.cat !== b.dataset.f; });
+
+  const b = e.target.closest("button");
+  if (!b) return;
+
+  filters.querySelectorAll("button").forEach(x => {
+    x.classList.remove("on");
+    x.setAttribute("aria-pressed", "false");
+  });
+
+  b.classList.add("on");
+  b.setAttribute("aria-pressed", "true");
+
+  grid.querySelectorAll(".card").forEach(c => {
+    c.hidden =
+      b.dataset.f !== "all" &&
+      c.dataset.cat !== b.dataset.f;
+  });
+
 });
+
+
+/* =========================================
+   PROJECT DETAILS MODAL
+========================================= */
+
 const modal = $("#modal");
+
 grid.addEventListener("click", (e) => {
-  const c = e.target.closest(".card"); if (!c) return;
-  const p = projects[c.dataset.i];
-  $("#mKicker").textContent = p.cat; $("#mTitle").textContent = p.title;
-  $("#mTags").innerHTML = p.tags.map((t) => `<span>${esc(t)}</span>`).join("");
-  $("#mBody").innerHTML = `<h4>The problem</h4><p>${esc(p.problem)}</p><h4>What I did</h4><ul>${p.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>${p.note ? `<h4>Note</h4><p>${esc(p.note)}</p>` : ""}`;
+
+  const c = e.target.closest(".card");
+  if (!c) return;
+
+  const p = projects[Number(c.dataset.i)];
+  if (!p) return;
+
+  modal.style.setProperty(
+    "--project-accent",
+    COLORS[p.cat] || "#f2c811"
+  );
+
+  $("#mKicker").textContent = p.cat;
+
+  $("#mTitle").textContent = p.title;
+
+  $("#mTags").innerHTML = p.tags.map(t => `
+    <span>${esc(t)}</span>
+  `).join("");
+
+  $("#mBody").innerHTML = `
+
+    ${p.overview ? `
+      <section class="case-section">
+        <h4 class="case-heading">
+          <span class="section-number">01</span>
+          Project Overview
+        </h4>
+
+        <p>${esc(p.overview)}</p>
+      </section>
+    ` : ""}
+
+
+    <section class="case-section">
+
+      <h4 class="case-heading">
+        <span class="section-number">02</span>
+        Business Challenge
+      </h4>
+
+      <p>${esc(p.problem)}</p>
+
+    </section>
+
+
+    <section class="case-section">
+
+      <h4 class="case-heading">
+        <span class="section-number">03</span>
+        Solution &amp; Technical Implementation
+      </h4>
+
+      <ul class="implementation-list">
+        ${p.points.map(x => `
+          <li>${esc(x)}</li>
+        `).join("")}
+      </ul>
+
+    </section>
+
+
+    ${p.features?.length ? `
+      <section class="case-section">
+
+        <h4 class="case-heading">
+          <span class="section-number">04</span>
+          Key Features
+        </h4>
+
+        <div class="feature-grid">
+
+          ${p.features.map(feature => `
+            <div class="feature-tile">
+
+              <svg
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="9"/>
+                <path d="m8 12 3 3 5-6"/>
+              </svg>
+
+              <span>${esc(feature)}</span>
+
+            </div>
+          `).join("")}
+
+        </div>
+
+      </section>
+    ` : ""}
+
+
+    ${p.impact ? `
+      <section class="case-section impact-section">
+
+        <h4 class="case-heading">
+          <span class="section-number">05</span>
+
+          ${p.cat === "Professional"
+            ? "Business Impact"
+            : p.cat === "Academic"
+              ? "Research Outcome"
+              : "Project Outcome"}
+
+        </h4>
+
+        <p>${esc(p.impact)}</p>
+
+      </section>
+    ` : ""}
+
+
+    ${p.note ? `
+      <aside class="case-note">
+
+        <svg
+          viewBox="0 0 24 24"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 11v6"/>
+          <circle cx="12" cy="7.5" r=".8"
+            fill="currentColor"/>
+        </svg>
+
+        <div>
+          <strong>Additional Information</strong>
+          <p>${esc(p.note)}</p>
+        </div>
+
+      </aside>
+    ` : ""}
+
+  `;
+
   modal.showModal();
+
+  document.body.classList.add("modal-open");
+
+  modal.scrollTop = 0;
+
 });
-$("#mClose").addEventListener("click", () => modal.close());
-modal.addEventListener("click", (e) => { if (e.target === modal) modal.close(); });
 
-/* Active page in the rail, like report page tabs */
-const links = [...document.querySelectorAll("#nav a")];
-const io = new IntersectionObserver((en) => en.forEach((x) => {
-  if (x.isIntersecting) links.forEach((l) => l.classList.toggle("on", l.hash === "#" + x.target.id));
-}), { rootMargin: "-30% 0px -60% 0px" });
-document.querySelectorAll("section.page").forEach((s) => io.observe(s));
 
-/* Contact form opens a prepared email (works on static GitHub Pages) */
-$("#contactForm").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const d = new FormData(e.target);
-  const s = encodeURIComponent(`Project enquiry: ${d.get("type")}`);
-  const b = encodeURIComponent(`Name: ${d.get("name")}\nEmail: ${d.get("email")}\nType: ${d.get("type")}\n\n${d.get("message")}`);
-  location.href = `mailto:ukanibhavesh00@gmail.com?subject=${s}&body=${b}`;
-  $("#formNote").textContent = "Your email app should open with the message ready to send.";
+/* =========================================
+   CLOSE PROJECT MODAL
+========================================= */
+
+$("#mClose").addEventListener("click", () => {
+  modal.close();
+});
+
+modal.addEventListener("click", (e) => {
+  if (e.target === modal) {
+    modal.close();
+  }
+});
+
+modal.addEventListener("close", () => {
+  document.body.classList.remove("modal-open");
+});
+eady to send.";
 });
 $("#yr").textContent = new Date().getFullYear();

@@ -9,7 +9,7 @@
 <meta property="og:description" content="Dashboards, data models and reporting automation your team can trust.">
 <meta name="theme-color" content="#252423">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='16' width='7' height='13' rx='1' fill='%23c79d00'/%3E%3Crect x='12' y='9' width='7' height='20' rx='1' fill='%23e8b800'/%3E%3Crect x='21' y='2' width='7' height='27' rx='1' fill='%23f2c811'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -27,6 +27,7 @@
   <a href="#services">Services</a>
   <a href="#work">Work</a>
   <a href="#experience">Experience</a>
+  <a href="#education">Education</a>
   <a href="#process">Process</a>
   <a href="#skills">Skills</a>
   <a href="#contact">Contact</a>
@@ -83,7 +84,8 @@
     <div class="slicer" id="filters" role="group" aria-label="Filter projects">
       <button class="on" data-f="all">All</button><button data-f="Professional">Professional</button><button data-f="Independent">Independent</button><button data-f="Academic">Academic</button>
     </div>
-    <div class="cards three" id="projects"></div>
+    <div class="cards three" id="projects"><button type="button" class="card project-card" data-i="0" data-cat="Professional" style="--c:#118dff"><span class="k">Professional</span><h3>Guard Utilisation &amp; Resource Planning Analytics</h3><p>Automated workforce analytics and resource forecasting, improving guard utilisation from 60–65% to 75%.</p><span class="chips"><span>Power BI</span><span>Power Query</span><span>DAX</span><span>ETL</span></span><span class="project-link">View case study <span aria-hidden="true">→</span></span></button><button type="button" class="card project-card" data-i="1" data-cat="Professional" style="--c:#118dff"><span class="k">Professional</span><h3>Financial Performance &amp; Variance Analytics</h3><p>Centralised revenue, cost and financial variance reporting, reducing manual reporting time by 27%.</p><span class="chips"><span>Power BI</span><span>SQL</span><span>Excel</span><span>Power Query</span></span><span class="project-link">View case study <span aria-hidden="true">→</span></span></button><button type="button" class="card project-card" data-i="2" data-cat="Professional" style="--c:#118dff"><span class="k">Professional</span><h3>Commercial Revenue &amp; KPI Intelligence</h3><p>Unified commercial intelligence covering revenue, quotations, client activity, conversion and service delivery performance.</p><span class="chips"><span>Power BI</span><span>DAX</span><span>Power Query</span><span>Dataverse</span></span><span class="project-link">View case study <span aria-hidden="true">→</span></span></button><button type="button" class="card project-card" data-i="3" data-cat="Professional" style="--c:#118dff"><span class="k">Professional</span><h3>Operations Performance &amp; Compliance Analytics</h3><p>Operational intelligence and compliance monitoring that contributed to a 25% reduction in overdue tasks.</p><span class="chips"><span>Power BI</span><span>DAX</span><span>SQL</span><span>Dataverse</span></span><span class="project-link">View case study <span aria-hidden="true">→</span></span></button><button type="button" class="card project-card" data-i="4" data-cat="Professional" style="--c:#118dff"><span class="k">Professional</span><h3>Commercial Email Response &amp; SLA Analytics</h3><p>Automated shared mailbox analytics to measure first-response performance and commercial responsiveness.</p><span class="chips"><span>Exchange Online</span><span>Power Automate</span><span>Power BI</span><span>Power Query</span></span><span class="project-link">View case study <span aria-hidden="true">→</span></span></button><button type="button" class="card project-card" data-i="5" data-cat="Professional" style="--c:#118dff"><span class="k">Professional</span><h3>Vessel &amp; Maritime Operations Intelligence</h3><p>Integrated maritime operational records, vessel master data and external APIs to deliver comprehensive vessel intelligence.</p><span class="chips"><span>Power BI</span><span>REST APIs</span><span>Dataverse</span><span>Power Query</span></span><span class="project-link">View case study <span aria-hidden="true">→</span></span></button><button type="button" class="card project-card" data-i="6" data-cat="Professional" style="--c:#118dff"><span class="k">Professional</span><h3>Operational Stateboard &amp; Daily Performance Monitoring</h3><p>Centralised operational stateboard providing visibility into current activities, daily numbers and workload.</p><span class="chips"><span>Power BI</span><span>Dataverse</span><span>DAX</span><span>Power Query</span></span><span class="project-link">View case study <span aria-hidden="true">→</span></span></button><button type="button" class="card project-card" data-i="7" data-cat="Independent" style="--c:#01b8aa"><span class="k">Independent</span><h3>End-to-End Sales Performance Analytics</h3><p>A complete sales analytics workflow covering revenue, targets, conversion, customer performance and product trends.</p><span class="chips"><span>SQL</span><span>Power BI</span><span>DAX</span><span>Data Modelling</span></span><span class="project-link">View case study <span aria-hidden="true">→</span></span></button><button type="button" class="card project-card" data-i="8" data-cat="Independent" style="--c:#01b8aa"><span class="k">Independent</span><h3>Retail Sales &amp; Executive Business Intelligence</h3><p>Executive retail analytics built on a structured star schema, covering revenue, profitability and customer behaviour.</p><span class="chips"><span>Power BI</span><span>Power Query</span><span>DAX</span><span>Star Schema</span></span><span class="project-link">View case study <span aria-hidden="true">→</span></span></button><button type="button" class="card project-card" data-i="9" data-cat="Independent" style="--c:#01b8aa"><span class="k">Independent</span><h3>Predictive Customer Churn Analytics</h3><p>Machine learning-based customer churn prediction combined with interactive Power BI reporting for customer retention insights.</p><span class="chips"><span>Python</span><span>pandas</span><span>scikit-learn</span><span>Power BI</span></span><span class="project-link">View case study <span aria-hidden="true">→</span></span></button><button type="button" class="card project-card" data-i="10" data-cat="Independent" style="--c:#01b8aa"><span class="k">Independent</span><h3>E-commerce Market Intelligence &amp; Pricing Analytics</h3><p>Data-driven market research exploring product distribution, pricing strategies, discounts and customer feedback.</p><span class="chips"><span>Python</span><span>ETL</span><span>Power BI</span><span>Data Analysis</span></span><span class="project-link">View case study <span aria-hidden="true">→</span></span></button><button type="button" class="card project-card" data-i="11" data-cat="Academic" style="--c:#fd625e"><span class="k">Academic</span><h3>Privacy-Preserving Botnet Detection Using Federated Learning</h3><p>MSc dissertation combining deep learning and federated learning for decentralised botnet detection, achieving 96% accuracy.</p><span class="chips"><span>Python</span><span>Deep Learning</span><span>Federated Learning</span><span>Machine Learning</span></span><span class="project-link">View case study <span aria-hidden="true">→</span></span></button></div>
+    <noscript><p class="muted">Enable JavaScript to open full case studies and use filters.</p></noscript>
   </section>
 
   <section id="experience" class="page">
@@ -94,7 +96,17 @@
       <div class="row"><div><h3>Data Analyst</h3><span class="muted">Expo Business Connection, Poland<br>Mar 2020 to Jan 2021</span></div><p>Excel and Power BI dashboards for inventory decisions, plus sales and inventory forecasting models that improved forecast accuracy by 10%.</p></div>
       <div class="row"><div><h3>Database Administrator</h3><span class="muted">Qsek Solution, India<br>Aug 2015 to Nov 2017</span></div><p>Administered MySQL databases and cut query execution time by 20%. Employee of the Year.</p></div>
     </div>
-    <p class="muted edu">Education: MSc Data Analytics, University of Portsmouth. MA International Economy and Trade. BE Production Engineering. Languages: English (fluent), Hindi (native), Polish (basic).</p>
+
+  </section>
+
+  <section id="education" class="page">
+    <h2 class="ph">Education</h2>
+    <div class="tile table education-table">
+      <div class="row"><div><h3>MSc Data Analytics</h3><span class="muted">University of Portsmouth, UK</span></div><p>2022–2023</p></div>
+      <div class="row"><div><h3>MA International Economy &amp; Trade</h3><span class="muted">University of Economics and Human Science, Poland</span></div><p>2018–2020</p></div>
+      <div class="row"><div><h3>BE Production Engineering</h3><span class="muted">Gujarat Technological University, India</span></div><p>2010–2014</p></div>
+    </div>
+    <div class="tile education-languages"><h3>Languages</h3><p class="chips"><span>English (fluent)</span><span>Hindi (native)</span><span>Polish (basic)</span></p></div>
   </section>
 
   <section id="process" class="page">
@@ -155,6 +167,6 @@
   <div class="modal-content"><div class="case-header"><p id="mKicker"></p><h3 id="mTitle"></h3><div id="mTags" class="chips"></div></div><div id="mBody"></div></div>
   <footer class="modal-footer"><span>Bhavesh Ukani | Project Portfolio</span><span>Business Intelligence &amp; Data Analytics</span></footer>
 </dialog>
-<script src="script.js"></script>
+<script src="script.js?v=3"></script>
 </body>
 </html>

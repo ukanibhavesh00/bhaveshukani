@@ -17,3 +17,225 @@ body.modal-open{overflow:hidden}#modal{--project-accent:var(--yellow);margin:aut
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;animation:none!important}.project-card:hover{transform:none}}
 
 .education-table .row{grid-template-columns:minmax(0,1fr) auto;gap:16px}.education-table .row p{white-space:nowrap;color:var(--muted)}.education-languages{margin-top:12px}.education-languages .chips{margin-top:8px}@media(max-width:600px){.education-table .row{grid-template-columns:1fr;gap:4px}}
+
+
+/* ==================================================
+   EDUCATION SECTION
+   Power BI Portfolio Theme
+================================================== */
+
+#education .education-card {
+  background: var(--tile);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--yellow);
+  border-radius: 2px;
+  padding: 0 22px;
+  box-shadow: 0 1.6px 3.6px rgba(0, 0, 0, .08);
+}
+
+
+/* Education rows */
+
+#education .education-row {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 18px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+#education .education-row:last-child {
+  border-bottom: none;
+}
+
+
+/* Graduation icon */
+
+#education .education-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background: #fff5c2;
+  color: #8c6c00;
+  border: 1px solid #f2e4a0;
+  border-radius: 3px;
+}
+
+#education .education-icon svg {
+  width: 27px;
+  height: 27px;
+}
+
+
+/* Qualification details */
+
+#education .education-level {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+#education .education-info h3 {
+  margin: 0 0 7px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+#education .education-info p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+
+/* Academic dates */
+
+#education .education-date {
+  display: inline-block;
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 6px 12px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+
+/* ==================================================
+   LANGUAGES SECTION
+================================================== */
+
+#education .language-heading {
+  margin: 26px 0 14px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+#education .language-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+#education .language-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  background: var(--tile);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  box-shadow: 0 1.6px 3.6px rgba(0, 0, 0, .05);
+}
+
+#education .language-code {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  background: #fff5c2;
+  border-radius: 3px;
+  color: #8c6c00;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+#education .language-card h4 {
+  margin: 0 0 4px;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+#education .language-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+
+/* ==================================================
+   TABLET RESPONSIVENESS
+================================================== */
+
+@media (max-width: 900px) {
+
+  #education .education-row {
+    gap: 14px;
+  }
+
+  #education .language-card {
+    padding: 14px;
+    gap: 10px;
+  }
+
+}
+
+
+/* ==================================================
+   MOBILE RESPONSIVENESS
+================================================== */
+
+@media (max-width: 600px) {
+
+  #education .education-card {
+    padding: 0 16px;
+  }
+
+  #education .education-row {
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 12px;
+    padding: 20px 0;
+  }
+
+  #education .education-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  #education .education-icon svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  #education .education-info h3 {
+    font-size: 16px;
+  }
+
+  #education .education-info p {
+    font-size: 13px;
+  }
+
+  #education .education-date {
+    grid-column: 2;
+    justify-self: start;
+    font-size: 11px;
+  }
+
+  #education .language-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+}
+
+
+/* ==================================================
+   END EDUCATION SECTION
+================================================== */
+

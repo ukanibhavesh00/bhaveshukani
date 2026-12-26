@@ -518,7 +518,7 @@ const projects = [
   }
 ];
 const grid = $("#projects");
-grid.innerHTML = projects.map((p, i) => `<button type="button" class="card project-card" data-i="${i}" data-cat="${esc(p.cat)}" style="--c:${COLORS[p.cat]}"><span class="k">${esc(p.cat)}</span><h3>${esc(p.title)}</h3><p>${esc(p.blurb)}</p><span class="chips">${p.tags.slice(0,4).map(t=>`<span>${esc(t)}</span>`).join("")}</span><span class="project-link">View case study <span aria-hidden="true">→</span></span></button>`).join("");
+
 const filters = $("#filters");
 filters.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.classList.contains("on"))));
 filters.addEventListener("click", e=>{
